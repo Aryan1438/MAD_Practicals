@@ -13,15 +13,25 @@ class ITQuizApp extends StatelessWidget {
       title: 'IT Quiz App',
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF1e1e2e),
+        scaffoldBackgroundColor: const Color(0xFF000000),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF89B4FA),
-          foregroundColor: Color(0xFF1e1e2e),
-          elevation: 0,
+          backgroundColor: Color(0xFFFFD700),
+          foregroundColor: Color(0xFF000000),
+          elevation: 4,
         ),
         textTheme: const TextTheme(
-          bodyLarge: TextStyle(color: Color(0xFFcdd6f4)),
-          bodyMedium: TextStyle(color: Color(0xFFcdd6f4)),
+          bodyLarge: TextStyle(color: Color(0xFFFFFFFF)),
+          bodyMedium: TextStyle(color: Color(0xFFFFFFFF)),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFFFD700),
+            foregroundColor: const Color(0xFF000000),
+          ),
+        ),
+        cardTheme: const CardThemeData(
+          color: Color(0xFF1a1a1a),
+          elevation: 8,
         ),
       ),
       home: QuizHomePage(),
@@ -215,22 +225,49 @@ class QuizHomePage extends StatelessWidget {
           // Student Info Footer
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
+            margin: const EdgeInsets.only(top: 20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF1a1a1a),
+                  Color(0xFF2d2d2d),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Color(0xFFFFD700), width: 2),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0xFFFFD700).withOpacity(0.3),
+                  blurRadius: 10,
+                  offset: Offset(0, 4),
+                ),
+              ],
+            ),
             child: const Column(
               children: [
+                Icon(
+                  Icons.person,
+                  color: Color(0xFFFFD700),
+                  size: 48,
+                ),
+                SizedBox(height: 12),
                 Text(
-                  'Student ID: 23CS037',
+                  'Student ID: 23CS057',
                   style: TextStyle(
-                    color: Color(0xFFb4befe),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
+                    color: Color(0xFFFFD700),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
+                SizedBox(height: 8),
                 Text(
-                  'Prince Lad',
+                  'Aryan Patel',
                   style: TextStyle(
-                    color: Color(0xFFcdd6f4),
-                    fontSize: 16,
+                    color: Color(0xFFFFFFFF),
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

@@ -504,7 +504,7 @@ class _MatchingGameState extends State<MatchingGame>
           Container(
             padding: EdgeInsets.all(8),
             child: Text(
-              'Created by Prince Lad (23CS037)',
+              'Created by Aryan Patel (23CS057)',
               style: TextStyle(color: Color(0xFF585b70), fontSize: 12),
             ),
           ),

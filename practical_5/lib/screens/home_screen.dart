@@ -66,15 +66,47 @@ class MainHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Student Info Card
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF000000),
+            Color(0xFF1a1a1a),
+            Color(0xFF2d2d2d),
+          ],
+        ),
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Student Info Card
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20.0),
+              margin: const EdgeInsets.only(bottom: 20),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color(0xFF1a1a1a),
+                    Color(0xFF2d2d2d),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Color(0xFFFFD700), width: 2),
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0xFFFFD700).withOpacity(0.3),
+                    blurRadius: 10,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -89,12 +121,13 @@ class MainHomeScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Icon(Icons.person, color: Color(0xFF89B4FA)),
+                      const Icon(Icons.person, color: Color(0xFFFFD700)),
                       const SizedBox(width: 8),
                       Text(
-                        'Prince Lad',
+                        'Aryan Patel',
                         style: TextStyle(
                           fontSize: 16,
+                          fontWeight: FontWeight.bold,
                           color: Theme.of(context).textTheme.bodyLarge!.color,
                         ),
                       ),
@@ -103,12 +136,13 @@ class MainHomeScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      const Icon(Icons.badge, color: Color(0xFF89B4FA)),
+                      const Icon(Icons.badge, color: Color(0xFFFFD700)),
                       const SizedBox(width: 8),
                       Text(
-                        'ID: 23CS037',
+                        'ID: 23CS057',
                         style: TextStyle(
                           fontSize: 16,
+                          fontWeight: FontWeight.bold,
                           color: Theme.of(context).textTheme.bodyLarge!.color,
                         ),
                       ),
@@ -117,8 +151,7 @@ class MainHomeScreen extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 20),
+            const SizedBox(height: 20),
 
           // Welcome Message
           Text(
@@ -232,7 +265,8 @@ class MainHomeScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
+      ), // Closes Container
+    ); // Closes SingleChildScrollView
   }
 
   Widget _buildStatCard(

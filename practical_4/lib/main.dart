@@ -14,11 +14,12 @@ class MyApp extends StatelessWidget {
       title: 'EMI Calculator',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFF1e1e2e),
+        scaffoldBackgroundColor: const Color(0xFF000000),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF89B4FA),
-          foregroundColor: Color(0xFF1e1e2e),
-          elevation: 0,
+          backgroundColor: Color(0xFF000000),
+          foregroundColor: Color(0xFFFFD700),
+          elevation: 12,
+          shadowColor: Color(0xFFFFD700),
         ),
         textTheme: const TextTheme(
           bodyLarge: TextStyle(color: Color(0xFFcdd6f4)),
@@ -233,8 +234,20 @@ class _EMICalculatorState extends State<EMICalculator> {
         ),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF000000),
+              Color(0xFF1a1a1a),
+              Color(0xFF2d2d2d),
+            ],
+          ),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -250,7 +263,7 @@ class _EMICalculatorState extends State<EMICalculator> {
               child: Column(
                 children: [
                   Text(
-                    'Student ID: 23CS037',
+                    'Student ID: 23CS057',
                     style: TextStyle(
                       color: const Color(0xFF89B4FA),
                       fontSize: 16,
@@ -266,7 +279,7 @@ class _EMICalculatorState extends State<EMICalculator> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Name: Prince Lad',
+                    'Name: Aryan Patel',
                     style: TextStyle(
                       color: const Color(0xFFb4befe),
                       fontSize: 16,
@@ -324,13 +337,14 @@ class _EMICalculatorState extends State<EMICalculator> {
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF89B4FA),
-                      foregroundColor: const Color(0xFF1e1e2e),
-                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      backgroundColor: const Color(0xFFFFD700),
+                      foregroundColor: const Color(0xFF000000),
+                      padding: const EdgeInsets.symmetric(vertical: 18),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(16),
                       ),
-                      elevation: 3,
+                      elevation: 8,
+                      shadowColor: const Color(0xFFFFD700).withOpacity(0.3),
                     ),
                   ),
                 ),
@@ -406,10 +420,11 @@ class _EMICalculatorState extends State<EMICalculator> {
                   ],
                 ),
               ),
-            ],
-          ],
-        ),
-      ),
+            ], // Closes results cards if section
+          ], // Closes main Column children
+        ), // Closes Column
+        ), // Closes SingleChildScrollView
+      ), // This closes the body property
     );
   }
 

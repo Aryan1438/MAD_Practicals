@@ -39,51 +39,76 @@ class _MainAppState extends State<MainApp> {
       appBar: AppBar(
         title: Text(
           "Practical - 1",
-          style: TextStyle(color: Color(0xFFcdd6f4)),
+          style: TextStyle(
+            color: Color(0xFFFFD700),
+            fontWeight: FontWeight.bold,
+            fontSize: 22,
+          ),
         ),
-        backgroundColor: Color(0xFF89B4FA),
+        backgroundColor: Color(0xFF000000),
+        elevation: 8,
+        shadowColor: Color(0xFFFFD700).withOpacity(0.3),
       ),
       body: Container(
-        color: Color(0xFF1e1e2e),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF000000),
+              Color(0xFF1a1a1a),
+            ],
+          ),
+        ),
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-              "23CS037",
+              "23CS057",
               style: TextStyle(
-                color: Color(0xFFcdd6f4),
-                fontSize: 54,
-                fontWeight: FontWeight.bold,
+                color: Color(0xFFFFD700),
+                fontSize: 56,
+                fontWeight: FontWeight.w900,
                 fontFamily: 'Montserrat',
-                letterSpacing: 6.0,
+                letterSpacing: 8.0,
                 shadows: [
                 Shadow(
-                  offset: Offset(4.0, 4.0),
-                  blurRadius: 8.0,
-                  color: Color(0xFF45475a),
+                  offset: Offset(3.0, 3.0),
+                  blurRadius: 12.0,
+                  color: Color(0xFF000000),
+                ),
+                Shadow(
+                  offset: Offset(-1.0, -1.0),
+                  blurRadius: 6.0,
+                  color: Color(0xFFFFD700).withOpacity(0.3),
                 ),
                 ],
                 decoration: TextDecoration.underline,
-                decorationColor: Color(0xFF89B4FA),
-                decorationThickness: 3.0,
+                decorationColor: Color(0xFFFFD700),
+                decorationThickness: 4.0,
               ),
               textAlign: TextAlign.center,
               ),
               SizedBox(height: 18),
               Text(
-              "Prince Lad",
+              "Aryan Patel",
               style: TextStyle(
-                color: Color(0xFFb4befe),
-                fontSize: 32,
-                fontWeight: FontWeight.w600,
+                color: Color(0xFFFFFFFF),
+                fontSize: 36,
+                fontWeight: FontWeight.w700,
                 fontFamily: 'Montserrat',
-                letterSpacing: 2.0,
+                letterSpacing: 3.0,
                 shadows: [
                 Shadow(
                   offset: Offset(2.0, 2.0),
+                  blurRadius: 8.0,
+                  color: Color(0xFF000000),
+                ),
+                Shadow(
+                  offset: Offset(-1.0, -1.0),
                   blurRadius: 4.0,
-                  color: Color(0xFF313244),
+                  color: Color(0xFFFFD700).withOpacity(0.2),
                 ),
                 ],
               ),
@@ -94,9 +119,11 @@ class _MainAppState extends State<MainApp> {
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Color(0xFF11111b),
-        selectedItemColor: Color(0xFF89B4FA),
-        unselectedItemColor: Color(0xFF6c7086),
+        backgroundColor: Color(0xFF000000),
+        selectedItemColor: Color(0xFFFFD700),
+        unselectedItemColor: Color(0xFF808080),
+        elevation: 12,
+        type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         items: const [

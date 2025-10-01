@@ -39,12 +39,30 @@ class _NumbersState extends State<Numbers> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Numbers", style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: Color(0xFF89B4FA),
-        foregroundColor: Color(0xFFcdd6f4),
+        title: Text(
+          "Numbers", 
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color(0xFFFFD700),
+            fontSize: 22,
+          )
+        ),
+        backgroundColor: Color(0xFF000000),
+        foregroundColor: Color(0xFFFFD700),
+        elevation: 8,
+        shadowColor: Color(0xFFFFD700).withOpacity(0.3),
       ),
       body: Container(
-        color: Color(0xFF1e1e2e),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF000000),
+              Color(0xFF1a1a1a),
+            ],
+          ),
+        ),
         child: Center(
           child: GridView.count(
             crossAxisCount: 3,
@@ -58,17 +76,22 @@ class _NumbersState extends State<Numbers> {
                   playSound(number);
                 },
                 style: ButtonStyle(
-                  foregroundColor: WidgetStatePropertyAll(Color(0xFFcdd6f4)),
-                  backgroundColor: WidgetStatePropertyAll(Color(0xFF11111b)),
-                  textStyle: WidgetStatePropertyAll(TextStyle(fontSize: 60)),
+                  foregroundColor: WidgetStatePropertyAll(Color(0xFFFFD700)),
+                  backgroundColor: WidgetStatePropertyAll(Color(0xFF000000)),
+                  textStyle: WidgetStatePropertyAll(TextStyle(
+                    fontSize: 60,
+                    fontWeight: FontWeight.bold,
+                  )),
+                  elevation: WidgetStatePropertyAll(8),
+                  shadowColor: WidgetStatePropertyAll(Color(0xFFFFD700).withOpacity(0.3)),
                   shape: WidgetStateProperty.resolveWith((states) {
                     if (states.contains(WidgetState.pressed)) {
                       return CircleBorder(
-                        side: BorderSide(color: Color(0xFFb4befe), width: 3),
+                        side: BorderSide(color: Color(0xFFFFD700), width: 4),
                       );
                     }
                     return CircleBorder(
-                      side: BorderSide(color: Color(0xFF6c7086), width: 3),
+                      side: BorderSide(color: Color(0xFF808080), width: 2),
                     );
                   }),
                 ),
@@ -79,9 +102,11 @@ class _NumbersState extends State<Numbers> {
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Color(0xFF11111b),
-        selectedItemColor: Color(0xFF89B4FA),
-        unselectedItemColor: Color(0xFF6c7086),
+        backgroundColor: Color(0xFF000000),
+        selectedItemColor: Color(0xFFFFD700),
+        unselectedItemColor: Color(0xFF808080),
+        elevation: 12,
+        type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         items: const [
